@@ -6,45 +6,18 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:37:58 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/01 12:30:33 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:23:38 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char	*get_next_line(int fd)
-{
-	static char	*buffer;
-	char		*line;
-	char		*new_line;
-
-	if (fd < 0 || BUFFER_SIZE < 1)
-		return (NULL);
-	buffer = read_file (fd, buffer)
-	if (!buffer || buffer[0] == '\0')
-	{
-		free (buffer);
-		buffer = NULL;
-		return (NULL);
-	}
-	line = extract_line (buffer)
-	if (!line)
-	{
-		free (buffer);
-		buffer = NULL;
-		return (NULL);
-	}
-	new_line = clean_buffer (buffer)
-	free (buffer);
-	buffer = new_line;
-	return (line)
-}
-
+#include "get_next_line.h"
 
 char	*read_file(int fd, char *res)
 {
-	char *buffer;
-	size_t bytes_read;
+	char	*buffer;
+	int		bytes_read;
 
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1))
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
 	while (*buffer != '\n')
@@ -57,7 +30,7 @@ char	*read_file(int fd, char *res)
 		}
 		res = ft_free(res, buffer);
 		if (ft_strchr(res, '\n'))
-			break;
+			break ;
 	}
 	free (buffer);
 	return (res);
@@ -82,11 +55,68 @@ char	*extract_line(char *buffer)
 	}
 	if (buffer[i] && buffer[i] == '\n')
 		line[i++] = '\n';
-	return (line);		
+	return (line);
 }
+
 char	*clean_buffer(char *buffer)
 {
+	char	*line;
+	size_t	i;
+	size_t	j;
 
-	
+	i = 0;
+	while (buffer[i] && buffer[i] != '\n')
+		i++;
+	if (!buffer[i])
+	{
+		free (buffer);
+		return (NULL);
+	}
+	line = malloc(sizeof(char) * (ft_strlen(buffer) -i + 1));
+	i++;
+	if (!line)
+		return (NULL);
+	j = 0;
+	while (buffer[i])
+		line[j++] = buffer [i++];
+	free (buffer);
+	return (line);
 }
 
+char	*get_next_line(int fd)
+{
+	static char	*buffer;
+	char		*line;
+	char		*new_line;
+
+	if (fd < 0 || BUFFER_SIZE < 1)
+		return (NULL);
+	buffer = read_file(fd, buffer);
+	if (!buffer || buffer[0] == '\0')
+	{
+		free (buffer);
+		buffer = NULL;
+		return (NULL);
+	}
+	line = extract_line (buffer);
+	if (!line)
+	{
+		free (buffer);
+		buffer = NULL;
+		return (NULL);
+	}
+	new_line = clean_buffer (buffer);
+	free (buffer);
+	buffer = new_line;
+	return (line);
+}
+
+#include <stdio.h>
+int main(void)
+{
+	int fd = open("test.txt", O_RDONLY);
+	char	*line;
+
+	while ((line = get_next_line(fd)))
+		printf("%s", line);
+}

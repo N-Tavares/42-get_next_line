@@ -6,9 +6,11 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:38:06 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/01 12:04:59 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:23:39 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "get_next_line.h"
 
 size_t	ft_strlen(const char *s)
 {
@@ -20,11 +22,11 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-char *ft_free(const char *res, const char *buffer)
+char	*ft_free(char *buffer, char *buf)
 {
-	char *temp;
+	char	*temp;
 
-	temp = ft_strjoin(res, buffer);
+	temp = ft_strjoin(buffer, buf);
 	free (buffer);
 	return (temp);
 }
@@ -58,18 +60,15 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (strjoin);
 }
 
-char	*ft_strrchr(const char *s, int c)
+char	*ft_strchr(const char *s, int c)
 {
-	char	*last_pos;
-
-	last_pos = NULL;
 	while (*s)
 	{
 		if (*s == (char) c)
-			last_pos = ((char *)s);
+			return ((char *) s);
 		s++;
 	}
 	if (*s == (char) c)
-		return ((char *)s);
-	return (last_pos);
+		return ((char *) s);
+	return (NULL);
 }
