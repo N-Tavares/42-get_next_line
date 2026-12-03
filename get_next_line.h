@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:20:57 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/01 21:13:53 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:08:22 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,17 +18,13 @@
 # include <fcntl.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 32
+#  define BUFFER_SIZE 42
 # endif
 
-char	*read_file(int fd, char *res);
-char	*extract_line(char *buffer);
-char	*clean_buffer(char *buffer);
 char	*get_next_line(int fd);
 
 size_t	ft_strlen(const char *s);
-char	*ft_free(char *buffer, char *buf);
-char	*ft_strjoin(char const *s1, char const *s2);
-char	*ft_strchr(const char *s, int c);
+char	*ft_strjoin(char const *buffer, char const *line);
+void	ft_clean_line(char *line);
 
 #endif

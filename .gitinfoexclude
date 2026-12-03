@@ -1,0 +1,5 @@
+*.o
+*.a
+*.txt
+a.out
+.gitignore

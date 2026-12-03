@@ -6,16 +6,15 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:37:58 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/02 18:48:33 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:14:07 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-
 char	*get_next_line(int fd)
 {
-	static char	*buffer [BUFFER_SIZE + 1];
+	static char	buffer [BUFFER_SIZE + 1];
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE < 1)
@@ -25,27 +24,24 @@ char	*get_next_line(int fd)
 		line = ft_strjoin(buffer, line);
 		if (!line)
 			return (NULL);
+		ft_clean_line(line);
+		if (line[ft_strlen(line) - 1] == '\n')
+			return (line);
 	}
 	return (line);
 }
 
-		
-	buffer = read_file(fd, buffer);
-	if (!buffer || buffer[0] == '\0')
-		return (NULL);
-	line = extract_line (buffer);
-	buffer = new_line;
-	line = extract_line (buffer);
-	buffer = new_line;
-	return (line);
+#include <stdio.h>
+int main(void)
+{
+	int fd = open("test.txt", O_RDONLY);
+	if(fd == -1)
+		return (1);
 
-
-// #include <stdio.h>
-// int main(void)
-// {
-// 	int fd = open("test.txt", O_RDONLY);
-// 	char	*line;
-
-// 	while ((line = get_next_line(fd)))
-// 		printf("%s", line);
-// }
+	char	*line;
+	while ( (line = get_next_line(fd)))
+		printf("%s\n", line);
+	
+	close (fd);
+	return (0);
+}
