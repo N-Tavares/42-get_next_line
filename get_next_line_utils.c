@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:38:06 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/03 17:08:12 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:36:04 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ char	*ft_strjoin(char const *buffer, char const *line)
 	size_t	i;
 	size_t	j;
 
-	if (!buffer || !line)
-		return (NULL);
 	strjoin = malloc(sizeof(char) * (ft_strlen(buffer) + ft_strlen(line) + 1));
 	if (!strjoin)
 		return (free(strjoin), NULL);
@@ -46,27 +44,27 @@ char	*ft_strjoin(char const *buffer, char const *line)
 		j++;
 	}
 	if (buffer[j] == '\n')
-		strjoin[i + j] = '\n';
+		strjoin[i + j++] = '\n';
 	strjoin[i + j] = '\0';
 	return (strjoin);
 }
 
-void	ft_clean_line(char *line)
+void	ft_clean_line(char *buffer)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	while (line[i] != '\n' || line[i] != '\0')
+	while (buffer[i] != '\n' && buffer[i] != '\0')
 		i++;
-	if (line[i] == '\n')
+	if (buffer[i] == '\n')
 		i++;
 	j = 0;
-	while (line[j] != '\0')
+	while (buffer[j] != '\0')
 	{
-		line[j] = line[i];
+		buffer[j] = buffer[i];
 		i++;
 		j++;
 	}
-	line[j] = '\0';
+	buffer[j] = '\0';
 }

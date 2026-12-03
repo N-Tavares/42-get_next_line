@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:20:57 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/03 17:08:22 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:32:40 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@
 # endif
 
 char	*get_next_line(int fd);
-
 size_t	ft_strlen(const char *s);
 char	*ft_strjoin(char const *buffer, char const *line);
 void	ft_clean_line(char *line);
