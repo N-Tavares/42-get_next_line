@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:38:06 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/03 22:36:04 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/09 23:22:34 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,54 +17,66 @@ size_t	ft_strlen(const char *s)
 	size_t	i;
 
 	i = 0;
-	while (s[i])
+	if (!s)
+		return (i);
+	while (s[i] != '\0' && s[i] != '\n')
+		i++;
+	if (s[i] == '\n')
 		i++;
 	return (i);
 }
 
-char	*ft_strjoin(char const *buffer, char const *line)
+char	*ft_strjoin(char *buffer, char *line)
 {
 	char	*strjoin;
 	size_t	i;
 	size_t	j;
+	size_t	len_total;
 
-	strjoin = malloc(sizeof(char) * (ft_strlen(buffer) + ft_strlen(line) + 1));
+	len_total = ft_strlen(buffer) + ft_strlen(line);
+	strjoin = malloc(sizeof(char) * (len_total + 1));
 	if (!strjoin)
-		return (free(strjoin), NULL);
+		return (free(line), NULL);
 	i = 0;
-	while (line[i])
+	while (line && line[i])
 	{
 		strjoin[i] = line[i];
 		i++;
 	}
 	j = 0;
-	while (buffer[j] != '\n' && buffer[j])
+	while (i + j < len_total)
 	{
 		strjoin[i + j] = buffer[j];
 		j++;
 	}
-	if (buffer[j] == '\n')
-		strjoin[i + j++] = '\n';
 	strjoin[i + j] = '\0';
-	return (strjoin);
+	return (free(line), strjoin);
 }
 
-void	ft_clean_line(char *buffer)
+void	ft_clean_buffer(char *buffer)
 {
-	int	i;
-	int	j;
+	size_t	start;
+	size_t	i;
 
+	start = ft_strlen(buffer);
 	i = 0;
-	while (buffer[i] != '\n' && buffer[i] != '\0')
-		i++;
-	if (buffer[i] == '\n')
-		i++;
-	j = 0;
-	while (buffer[j] != '\0')
+	while (buffer[start + i] != '\0')
 	{
-		buffer[j] = buffer[i];
+		buffer[i] = buffer[start + i];
 		i++;
-		j++;
 	}
-	buffer[j] = '\0';
+	buffer[i] = '\0';
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	while (*s)
+	{
+		if (*s == (char) c)
+			return ((char *) s);
+		s++;
+	}
+	if (*s == (char) c)
+		return ((char *) s);
+	return (NULL);
 }
