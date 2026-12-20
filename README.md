@@ -23,28 +23,33 @@ The goal is to understand `read` and its return values, `static` variables, and 
 
 ```bash
 # Mandatory
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main.c -o gnl
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c
 
 # Bonus
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c -o gnl_bonus
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c
 ```
 
-`-D BUFFER_SIZE=42` defines the macro at compile time, so the size can change without touching the code (default: 42). `main.c` is only a test file, not part of the project:
+`-D BUFFER_SIZE=42` defines the macro at compile time, so the size can change without touching the code (default: 42).
+
+Example Usage:
 
 ```c
-int	fd = open("file.txt", O_RDONLY);
-char	*line = get_next_line(fd);
+int fd = open("test.txt", O_RDONLY);
+if(fd == -1)
+	return (1);
 
+char	*line = get_next_line(fd);
 while (line)
 {
 	printf("%s", line);
 	free(line);
 	line = get_next_line(fd);
 }
-close(fd);
+close (fd);
+return (0);
 ```
 
-To check memory, compile with `-g -fsanitize=address` or run `valgrind --leak-check=full ./gnl file.txt`. I tested several `BUFFER_SIZE` values (1 to 10000000), an empty file, only newlines, a last line without `\n`, an invalid fd, `read` returning `-1`, `malloc` failing, and alternating file descriptors (bonus). I also ran francinette.
+To check memory, compile with `-g -fsanitize=address`.
 
 ## Algorithm
 
@@ -67,12 +72,6 @@ Call 2:  use "Wo"      -> line "Wo"          buffer ""
 Call 3:  read -> 0     -> returns NULL
 ```
 
-**Why this design**
-
-- **Fixed-size buffer:** the leftover after a line always comes from a single block, so it never exceeds `BUFFER_SIZE`. No growing storage is needed between calls.
-- **Simple memory ownership:** the only allocation is the line itself, and `ft_strjoin` frees the old one, so every error path is leak free.
-- **Trade-off:** the line is rebuilt once per block, so with a very small `BUFFER_SIZE` and a very long line the cost grows quickly (roughly with the square of the line length).
-
 ## Bonus
 
 The buffer becomes `buffer[FOPEN_MAX][BUFFER_SIZE + 1]`, one buffer per file descriptor, so alternating `get_next_line(fd1)`, `get_next_line(fd2)`, `get_next_line(fd1)` never mixes data. It is still one static variable. Limitation: only fds from `0` to `FOPEN_MAX - 1` are supported (16 with glibc); any other value returns `NULL`.
@@ -81,6 +80,8 @@ The buffer becomes `buffer[FOPEN_MAX][BUFFER_SIZE + 1]`, one buffer per file des
 
 - `man 2 read`, `man 3 malloc`, `man 3 free`
 - Kernighan & Ritchie, *The C Programming Language* (pointers, strings, `static` variables)
-- [Valgrind manual](https://valgrind.org/docs/manual/manual.html) and [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer), to find memory errors and leaks
+- [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer), to find memory errors and leaks
 
-**Use of AI:** AI was used as a peer-learning assistant, not to write the project code. It was used to explain concepts (`static` variables, return values of `read`, ownership of memory), to suggest edge cases and test scenarios and help me interpret AddressSanitizer and Valgrind output, and to help draft and structure this README, which I reviewed.
+**Use of AI:**
+- AI was used as a peer-learning assistant, not to write the project code. It was used to explain concepts (`static` variables, return values of `read`, ownership of memory).
+- Used for troubleshooting during testing and compilation and help me to structure this README.

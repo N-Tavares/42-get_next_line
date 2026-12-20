@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:37:58 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/20 12:20:15 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/20 12:44:21 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ char	*get_next_line(int fd)
 			return (line);
 	}
 }
-/*
+
 #include <stdio.h>
 int main(void)
 {
@@ -48,15 +48,13 @@ int main(void)
 	if(fd == -1)
 		return (1);
 
-	char	*line;
-	while ((line = get_next_line(fd)))
+	char	*line = get_next_line(fd);
+	while (line)
 	{
-		if (!line)
-			break;
 		printf("%s", line);
 		free(line);
+		line = get_next_line(fd);
 	}
 	close (fd);
 	return (0);
 }
-*/
