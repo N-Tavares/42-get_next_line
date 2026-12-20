@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:37:58 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/09 23:14:26 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/20 11:50:37 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ char	*get_next_line(int fd)
 			return (line);
 	}
 }
-
 /*
 #include <stdio.h>
 int main(void)
