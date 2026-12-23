@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:37:58 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/20 12:47:27 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:16:14 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ char	*get_next_line(int fd)
 }
 /*
 #include <stdio.h>
+#include <fcntl.h>
 int main(void)
 {
 	int fd = open("test.txt", O_RDONLY);

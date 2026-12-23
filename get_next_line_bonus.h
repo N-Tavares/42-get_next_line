@@ -6,7 +6,7 @@
 /*   By: nunda-si <nunda-si@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:20:57 by nunda-si          #+#    #+#             */
-/*   Updated: 2026/12/09 23:15:38 by nunda-si         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:08:57 by nunda-si         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <fcntl.h>
 # include <stdio.h>
 
 # ifndef BUFFER_SIZE
